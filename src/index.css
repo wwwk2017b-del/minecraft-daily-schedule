@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  body {
+    /* Minecraft dark stone/dirt background vibe */
+    @apply bg-[#2d2d2d] text-white;
+    font-family: 'VT323', monospace;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    text-shadow: 2px 2px 0px #111;
+  }
+}
+
+@layer components {
+  /* Common retro panel style - Minecraft UI Panel */
+  .retro-panel {
+    @apply bg-[#c6c6c6] text-[#222] border-2 border-black;
+    box-shadow: inset 3px 3px 0px #ffffff, inset -3px -3px 0px #555555;
+    text-shadow: none;
+  }
+  
+  /* Buttons */
+  .retro-btn {
+    @apply bg-[#c6c6c6] text-black border-2 border-black px-4 py-2 relative text-xl font-bold uppercase transition-none;
+    box-shadow: inset 3px 3px 0px #ffffff, inset -3px -3px 0px #555555;
+    text-shadow: 2px 2px 0px #909090;
+  }
+  
+  .retro-btn:hover {
+    @apply bg-[#757575] text-[#ffffa0];
+    box-shadow: inset 3px 3px 0px #909090, inset -3px -3px 0px #333333;
+    text-shadow: 2px 2px 0px #3f3f3f;
+  }
+  
+  .retro-btn:active {
+    box-shadow: inset 3px 3px 0px #555555, inset -3px -3px 0px #ffffff;
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+  
+  .retro-btn-primary {
+    @apply bg-[#3c8527] text-white border-2 border-black px-4 py-2 font-bold uppercase transition-none;
+    box-shadow: inset 3px 3px 0px #5eb739, inset -3px -3px 0px #1e4511;
+    text-shadow: 2px 2px 0px #1e4511;
+  }
+
+  .retro-btn-primary:hover {
+    @apply bg-[#5eb739] text-[#ffffa0];
+    box-shadow: inset 3px 3px 0px #75d44d, inset -3px -3px 0px #2a6117;
+    text-shadow: 2px 2px 0px #1e4511;
+  }
+  
+  .retro-btn-danger {
+    @apply bg-[#aa0000] text-white border-2 border-black px-4 py-2 font-bold uppercase transition-none;
+    box-shadow: inset 3px 3px 0px #ff5555, inset -3px -3px 0px #550000;
+    text-shadow: 2px 2px 0px #550000;
+  }
+
+  .retro-btn-danger:hover {
+    @apply bg-[#ff5555] text-[#ffffa0];
+    box-shadow: inset 3px 3px 0px #ffaaaa, inset -3px -3px 0px #aa0000;
+  }
+
+  /* Inputs */
+  .retro-input {
+    @apply bg-black border-2 border-[#555] border-b-[#fff] border-r-[#fff] text-white p-2 focus:outline-none focus:border-white;
+    text-shadow: 2px 2px 0px #3f3f3f;
+  }
+
+  /* Custom Checkbox */
+  .retro-checkbox {
+    @apply appearance-none w-6 h-6 bg-black border-2 border-[#555] border-b-[#fff] border-r-[#fff] checked:bg-[#3c8527] checked:border-black checked:border-b-[#1e4511] checked:border-r-[#1e4511] relative cursor-pointer;
+  }
+  
+  .retro-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 6px;
+    width: 8px;
+    height: 14px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+}
+
+/* Custom Scrollbar for Minecraft vibe */
+::-webkit-scrollbar {
+  width: 16px;
+  background-color: #555555;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #c6c6c6;
+  border: 2px solid black;
+  box-shadow: inset 2px 2px 0px #ffffff, inset -2px -2px 0px #555555;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #555555;
+  box-shadow: inset 2px 2px 0px #111;
+}
